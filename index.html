@@ -1,0 +1,701 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Ghid HTML pentru elevi: 20 de intrebari de interviu explicate de la incepator la avansat, cu exemple de cod si pagini randate.">
+<title>Ghid HTML pentru elevi — de la &lt;începător&gt; la &lt;avansat&gt;</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,500;0,8..60,600;1,8..60,400&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --paper:#FBFAF6;
+    --paper-2:#F1EFE7;
+    --ink:#191726;
+    --ink-soft:#4A4658;
+    --line:#DCD8CC;
+    --indigo:#4B3DDB;
+    --indigo-soft:#ECEAFB;
+    --teal:#0E8C7C;
+    --amber:#D98324;
+    --code-bg:#1B1830;
+    --code-line:#2E2A45;
+    --code-text:#E7E4F5;
+    --kw:#C39BFF;     /* keywords / tags */
+    --str:#7FE3C0;    /* strings */
+    --attr:#FFC56B;   /* attributes */
+    --cmt:#6E6890;    /* comments */
+  }
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    margin:0;
+    background:var(--paper);
+    color:var(--ink);
+    font-family:"Source Serif 4",Georgia,serif;
+    font-size:18px;
+    line-height:1.65;
+    -webkit-font-smoothing:antialiased;
+  }
+  .wrap{max-width:880px;margin:0 auto;padding:0 24px;}
+
+  /* ---------- HERO ---------- */
+  .hero{
+    background:var(--code-bg);
+    color:var(--code-text);
+    padding:72px 0 60px;
+    position:relative;
+    overflow:hidden;
+    border-bottom:3px solid var(--indigo);
+  }
+  .hero::before{
+    content:"</> <!DOCTYPE> <html> <head> <body> <h1> <p> <a> <ul> <img> <form> <section> <canvas> <meta> &nbsp; &copy; &amp;";
+    position:absolute;inset:0;
+    font-family:"JetBrains Mono",monospace;
+    font-size:13px;line-height:2.4;
+    color:#fff;opacity:.04;
+    word-spacing:14px;padding:20px;
+    pointer-events:none;
+  }
+  .hero .wrap{position:relative;}
+  .eyebrow{
+    font-family:"JetBrains Mono",monospace;
+    font-size:13px;letter-spacing:.18em;text-transform:uppercase;
+    color:var(--kw);margin:0 0 18px;
+  }
+  .hero h1{
+    font-family:"Space Grotesk",sans-serif;
+    font-weight:700;font-size:clamp(34px,6vw,58px);
+    line-height:1.05;margin:0 0 18px;letter-spacing:-.02em;
+  }
+  .hero h1 .b{color:var(--str);}
+  .hero .lead{
+    font-size:19px;max-width:560px;color:#C8C4DE;margin:0 0 28px;
+  }
+  .ladder{
+    display:flex;gap:10px;flex-wrap:wrap;
+    font-family:"JetBrains Mono",monospace;font-size:13px;
+  }
+  .ladder span{
+    background:rgba(255,255,255,.06);
+    border:1px solid var(--code-line);
+    padding:6px 12px;border-radius:6px;
+  }
+  .ladder span b{color:var(--attr);font-weight:500;}
+
+  /* ---------- INTRO / TOC ---------- */
+  .intro{padding:48px 0 8px;}
+  .intro p{color:var(--ink-soft);}
+  .toc{
+    margin:32px 0 8px;
+    background:var(--paper-2);
+    border:1px solid var(--line);
+    border-radius:14px;padding:24px 26px;
+  }
+  .toc h2{
+    font-family:"Space Grotesk",sans-serif;font-size:15px;
+    text-transform:uppercase;letter-spacing:.12em;
+    margin:0 0 16px;color:var(--ink-soft);
+  }
+  .toc ol{margin:0;padding:0;list-style:none;
+    columns:2;column-gap:34px;}
+  .toc li{margin:0 0 9px;break-inside:avoid;font-size:16px;}
+  .toc a{
+    color:var(--ink);text-decoration:none;
+    display:flex;gap:8px;align-items:baseline;
+  }
+  .toc a:hover{color:var(--indigo);}
+  .toc .n{
+    font-family:"JetBrains Mono",monospace;font-size:12px;
+    color:var(--indigo);min-width:24px;
+  }
+  @media(max-width:620px){.toc ol{columns:1;}}
+
+  /* ---------- QUESTION CARD ---------- */
+  .q{padding:46px 0;border-bottom:1px solid var(--line);}
+  .q-head{display:flex;gap:16px;align-items:flex-start;margin-bottom:6px;}
+  .tag-num{
+    font-family:"JetBrains Mono",monospace;
+    font-size:15px;font-weight:700;color:var(--indigo);
+    background:var(--indigo-soft);
+    border-radius:8px;padding:6px 10px;white-space:nowrap;
+    line-height:1.3;flex-shrink:0;margin-top:4px;
+  }
+  .q h2{
+    font-family:"Space Grotesk",sans-serif;font-weight:600;
+    font-size:clamp(22px,3.4vw,28px);line-height:1.2;
+    margin:0;letter-spacing:-.01em;
+  }
+  .level{
+    display:inline-block;font-family:"JetBrains Mono",monospace;
+    font-size:11px;letter-spacing:.08em;text-transform:uppercase;
+    padding:3px 9px;border-radius:20px;margin-top:10px;
+    margin-left:54px;
+  }
+  .lvl-inc{background:#E3F2EC;color:var(--teal);}
+  .lvl-int{background:#FBF0DC;color:var(--amber);}
+  .lvl-adv{background:#EDEAFB;color:var(--indigo);}
+  .q p{margin:16px 0;}
+  .q ul{margin:16px 0;padding-left:22px;}
+  .q li{margin:7px 0;}
+  .q strong{color:var(--ink);}
+  code.inl{
+    font-family:"JetBrains Mono",monospace;font-size:.86em;
+    background:var(--paper-2);border:1px solid var(--line);
+    padding:1px 6px;border-radius:5px;color:#46308f;
+  }
+  .tip{
+    background:var(--indigo-soft);
+    border-left:3px solid var(--indigo);
+    padding:14px 18px;border-radius:0 10px 10px 0;
+    font-size:16px;margin:18px 0;color:var(--ink);
+  }
+  .tip b{font-family:"Space Grotesk",sans-serif;}
+
+  /* ---------- CODE BLOCK ---------- */
+  .code{
+    background:var(--code-bg);border-radius:12px;
+    margin:20px 0;overflow:hidden;border:1px solid var(--code-line);
+  }
+  .code-bar{
+    display:flex;align-items:center;gap:7px;
+    padding:10px 14px;border-bottom:1px solid var(--code-line);
+  }
+  .code-bar i{width:11px;height:11px;border-radius:50%;display:block;}
+  .dot1{background:#FF5F57;}.dot2{background:#FEBC2E;}.dot3{background:#28C840;}
+  .code-bar .fname{
+    margin-left:8px;font-family:"JetBrains Mono",monospace;
+    font-size:12px;color:var(--cmt);
+  }
+  pre{margin:0;padding:18px 20px;overflow-x:auto;}
+  code.block{
+    font-family:"JetBrains Mono",monospace;font-size:13.5px;
+    line-height:1.7;color:var(--code-text);white-space:pre;
+  }
+  .t{color:var(--kw);}     /* tags */
+  .a{color:var(--attr);}   /* attributes */
+  .s{color:var(--str);}    /* strings */
+  .c{color:var(--cmt);}    /* comments */
+
+  /* ---------- LIVE PREVIEW ---------- */
+  .demo{margin:20px 0;}
+  .demo-label{
+    font-family:"JetBrains Mono",monospace;font-size:12px;
+    text-transform:uppercase;letter-spacing:.1em;
+    color:var(--ink-soft);margin-bottom:8px;display:block;
+  }
+  .browser{
+    border:1px solid var(--line);border-radius:12px;overflow:hidden;
+    background:#fff;box-shadow:0 8px 28px -16px rgba(25,23,38,.4);
+  }
+  .browser-bar{
+    background:var(--paper-2);padding:9px 14px;
+    display:flex;align-items:center;gap:7px;border-bottom:1px solid var(--line);
+  }
+  .browser-bar i{width:10px;height:10px;border-radius:50%;background:#cfc9bb;display:block;}
+  .browser-bar .url{
+    margin-left:8px;background:#fff;border:1px solid var(--line);
+    border-radius:6px;font-family:"JetBrains Mono",monospace;
+    font-size:11px;color:var(--ink-soft);padding:3px 10px;flex:1;
+  }
+  iframe.preview{
+    width:100%;border:0;display:block;background:#fff;
+  }
+
+  /* ---------- FOOTER ---------- */
+  footer{
+    background:var(--code-bg);color:#C8C4DE;
+    padding:46px 0;text-align:center;
+    font-family:"JetBrains Mono",monospace;font-size:13px;
+  }
+  footer .big{
+    font-family:"Space Grotesk",sans-serif;font-size:22px;
+    color:#fff;margin-bottom:10px;letter-spacing:-.01em;
+  }
+  footer a{color:var(--str);text-decoration:none;}
+
+  :focus-visible{outline:3px solid var(--indigo);outline-offset:2px;border-radius:4px;}
+  @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto;}}
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="wrap">
+    <p class="eyebrow">Ghid de pregătire · HTML</p>
+    <h1>Top 20 întrebări HTML,<br><span class="b">explicate pentru elevi</span></h1>
+    <p class="lead">De la „Ce este HTML?" până la canvas și entități. Fiecare întrebare are un răspuns simplu, un exemplu de cod și — unde te ajută — pagina randată ca într-un browser.</p>
+    <div class="ladder">
+      <span><b>1–5</b> Bazele</span>
+      <span><b>6–13</b> Structură &amp; date</span>
+      <span><b>14–20</b> Avansat</span>
+    </div>
+  </div>
+</header>
+
+<main>
+<section class="intro">
+  <div class="wrap">
+    <p>Acest ghid e gândit ca un caiet de lucru: citește răspunsul, uită-te la cod, apoi vezi rezultatul. Te încurajez să copiezi exemplele într-un fișier <code class="inl">.html</code> și să le deschizi în browser ca să experimentezi singur.</p>
+
+    <nav class="toc" aria-label="Cuprins">
+      <h2>Cuprins</h2>
+      <ol>
+        <li><a href="#q1"><span class="n">01</span> Ce este HTML?</a></li>
+        <li><a href="#q2"><span class="n">02</span> HTML vs HTML5</a></li>
+        <li><a href="#q3"><span class="n">03</span> Ce sunt tag-urile?</a></li>
+        <li><a href="#q4"><span class="n">04</span> Structura unui document</a></li>
+        <li><a href="#q5"><span class="n">05</span> Declarația DOCTYPE</a></li>
+        <li><a href="#q6"><span class="n">06</span> Elemente semantice</a></li>
+        <li><a href="#q7"><span class="n">07</span> &lt;div&gt; vs &lt;section&gt;</a></li>
+        <li><a href="#q8"><span class="n">08</span> Block vs inline</a></li>
+        <li><a href="#q9"><span class="n">09</span> Validarea formularelor</a></li>
+        <li><a href="#q10"><span class="n">10</span> Upload de fișiere</a></li>
+        <li><a href="#q11"><span class="n">11</span> Atributele</a></li>
+        <li><a href="#q12"><span class="n">12</span> local vs session storage</a></li>
+        <li><a href="#q13"><span class="n">13</span> Data attributes</a></li>
+        <li><a href="#q14"><span class="n">14</span> Meta tag-uri</a></li>
+        <li><a href="#q15"><span class="n">15</span> SEO &amp; HTML semantic</a></li>
+        <li><a href="#q16"><span class="n">16</span> Cum creezi un favicon</a></li>
+        <li><a href="#q17"><span class="n">17</span> Tag-ul anchor &lt;a&gt;</a></li>
+        <li><a href="#q18"><span class="n">18</span> Liste ordonate vs neordonate</a></li>
+        <li><a href="#q19"><span class="n">19</span> Elementul canvas</a></li>
+        <li><a href="#q20"><span class="n">20</span> Entitățile HTML</a></li>
+      </ol>
+    </nav>
+  </div>
+</section>
+
+<!-- ============ Q1 ============ -->
+<section class="q" id="q1">
+  <div class="wrap">
+    <div class="q-head"><span class="tag-num">&lt;01&gt;</span><h2>Ce este HTML?</h2></div>
+    <span class="level lvl-inc">Începător</span>
+    <p><strong>HTML</strong> vine de la <em>HyperText Markup Language</em> (limbaj de marcare). Este limbajul standard cu care construim <strong>structura</strong> și <strong>conținutul</strong> paginilor web: titluri, paragrafe, imagini, linkuri, liste.</p>
+    <p>Atenție: HTML <strong>nu este un limbaj de programare</strong> — nu are logică, condiții sau bucle. El doar descrie ce conține pagina. Browserul citește acest „schelet" și îl afișează. Mai târziu adăugăm aspectul cu <strong>CSS</strong> și interactivitatea cu <strong>JavaScript</strong>.</p>
+    <div class="code">
+      <div class="code-bar"><i class="dot1"></i><i class="dot2"></i><i class="dot3"></i><span class="fname">prima-pagina.html</span></div>
+<pre><code class="block"><span class="t">&lt;h1&gt;</span>Salut, lume!<span class="t">&lt;/h1&gt;</span>
+<span class="t">&lt;p&gt;</span>Aceasta este prima mea pagină HTML.<span class="t">&lt;/p&gt;</span></code></pre>
+    </div>
+    <div class="demo">
+      <span class="demo-label">▾ Rezultat în browser</span>
+      <div class="browser"><div class="browser-bar"><i></i><i></i><i></i><span class="url">prima-pagina.html</span></div>
+        <iframe class="preview" height="120" title="Exemplu 1" srcdoc='<body style=&quot;font-family:sans-serif;margin:16px&quot;><h1>Salut, lume!</h1><p>Aceasta este prima mea pagină HTML.</p></body>'></iframe>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ Q2 ============ -->
+<section class="q" id="q2">
+  <div class="wrap">
+    <div class="q-head"><span class="tag-num">&lt;02&gt;</span><h2>Care e diferența dintre HTML și HTML5?</h2></div>
+    <span class="level lvl-inc">Începător</span>
+    <p><strong>HTML5</strong> este pur și simplu cea mai nouă versiune a HTML. Față de versiunile vechi aduce:</p>
+    <ul>
+      <li><strong>Elemente semantice</strong> noi: <code class="inl">&lt;header&gt;</code>, <code class="inl">&lt;nav&gt;</code>, <code class="inl">&lt;main&gt;</code>, <code class="inl">&lt;article&gt;</code>, <code class="inl">&lt;footer&gt;</code>.</li>
+      <li><strong>Audio și video native</strong> cu <code class="inl">&lt;audio&gt;</code> și <code class="inl">&lt;video&gt;</code> — fără plugin-uri ca Flash.</li>
+      <li><strong>&lt;canvas&gt;</strong> pentru desen și grafică.</li>
+      <li>Tipuri noi de input în formulare: <code class="inl">email</code>, <code class="inl">date</code>, <code class="inl">number</code>, <code class="inl">range</code>.</li>
+      <li><strong>localStorage</strong> și <strong>sessionStorage</strong> pentru a salva date în browser.</li>
+      <li>Un <code class="inl">&lt;!DOCTYPE html&gt;</code> simplu, scurt.</li>
+    </ul>
+    <div class="tip"><b>Pe scurt:</b> azi când spunem „HTML" ne referim aproape mereu la HTML5.</div>
+  </div>
+</section>
+
+<!-- ============ Q3 ============ -->
+<section class="q" id="q3">
+  <div class="wrap">
+    <div class="q-head"><span class="tag-num">&lt;03&gt;</span><h2>Ce sunt tag-urile HTML?</h2></div>
+    <span class="level lvl-inc">Începător</span>
+    <p>Tag-urile (etichetele) sunt cuvintele-cheie încadrate între paranteze unghiulare <code class="inl">&lt; &gt;</code> care îi spun browserului ce reprezintă fiecare bucată de conținut.</p>
+    <p>Majoritatea vin în <strong>pereche</strong>: un tag de deschidere și unul de închidere (cu <code class="inl">/</code>). Conținutul stă între ele:</p>
+    <div class="code">
+      <div class="code-bar"><i class="dot1"></i><i class="dot2"></i><i class="dot3"></i><span class="fname">taguri.html</span></div>
+<pre><code class="block"><span class="t">&lt;p&gt;</span>Acesta e un paragraf.<span class="t">&lt;/p&gt;</span>   <span class="c">&lt;!-- tag pereche --&gt;</span>
+<span class="t">&lt;br&gt;</span>                              <span class="c">&lt;!-- tag gol, fără închidere --&gt;</span>
+<span class="t">&lt;img</span> <span class="a">src</span>=<span class="s">"poza.jpg"</span> <span class="a">alt</span>=<span class="s">"O poză"</span><span class="t">&gt;</span></code></pre>
+    </div>
+    <p>Un <strong>element</strong> = tag de deschidere + conținut + tag de închidere. Tag-urile fără conținut (ex. <code class="inl">&lt;br&gt;</code>, <code class="inl">&lt;img&gt;</code>) se numesc <em>goale</em>.</p>
+  </div>
+</section>
+
+<!-- ============ Q4 ============ -->
+<section class="q" id="q4">
+  <div class="wrap">
+    <div class="q-head"><span class="tag-num">&lt;04&gt;</span><h2>Care este structura unui document HTML?</h2></div>
+    <span class="level lvl-inc">Începător</span>
+    <p>Orice pagină are aceeași „coloană vertebrală". O înveți o dată și o folosești mereu:</p>
+    <div class="code">
+      <div class="code-bar"><i class="dot1"></i><i class="dot2"></i><i class="dot3"></i><span class="fname">index.html</span></div>
+<pre><code class="block"><span class="t">&lt;!DOCTYPE html&gt;</span>
+<span class="t">&lt;html</span> <span class="a">lang</span>=<span class="s">"ro"</span><span class="t">&gt;</span>
+  <span class="t">&lt;head&gt;</span>
+    <span class="t">&lt;meta</span> <span class="a">charset</span>=<span class="s">"UTF-8"</span><span class="t">&gt;</span>
+    <span class="t">&lt;title&gt;</span>Pagina mea<span class="t">&lt;/title&gt;</span>
+  <span class="t">&lt;/head&gt;</span>
+  <span class="t">&lt;body&gt;</span>
+    <span class="t">&lt;h1&gt;</span>Bun venit!<span class="t">&lt;/h1&gt;</span>
+  <span class="t">&lt;/body&gt;</span>
+<span class="t">&lt;/html&gt;</span></code></pre>
+    </div>
+    <ul>
+      <li><code class="inl">&lt;!DOCTYPE html&gt;</code> — anunță că e un document HTML5.</li>
+      <li><code class="inl">&lt;html&gt;</code> — rădăcina întregii pagini.</li>
+      <li><code class="inl">&lt;head&gt;</code> — informații „din culise": titlu, set de caractere, legături CSS. Nu apar în pagină.</li>
+      <li><code class="inl">&lt;body&gt;</code> — tot ce vede utilizatorul: text, imagini, butoane.</li>
+    </ul>
+  </div>
+</section>
+
+<!-- ============ Q5 ============ -->
+<section class="q" id="q5">
+  <div class="wrap">
+    <div class="q-head"><span class="tag-num">&lt;05&gt;</span><h2>Care este scopul declarației DOCTYPE?</h2></div>
+    <span class="level lvl-int">Intermediar</span>
+    <p>Declarația <code class="inl">&lt;!DOCTYPE html&gt;</code> stă pe <strong>prima linie</strong> a documentului și îi spune browserului ce versiune de HTML folosești.</p>
+    <p>Rolul ei principal este să activeze <strong>„standards mode"</strong> — adică browserul afișează pagina conform regulilor moderne și corecte. Dacă o omiți, browserul intră în <em>„quirks mode"</em> și poate afișa pagina ciudat sau diferit de la un browser la altul.</p>
+    <div class="tip"><b>De reținut:</b> nu este un tag obișnuit și nu are tag de închidere. La HTML5 e foarte scurtă: <code class="inl">&lt;!DOCTYPE html&gt;</code></div>
+  </div>
+</section>
+
+<!-- ============ Q6 ============ -->
+<section class="q" id="q6">
+  <div class="wrap">
+    <div class="q-head"><span class="tag-num">&lt;06&gt;</span><h2>Ce sunt elementele semantice?</h2></div>
+    <span class="level lvl-int">Intermediar</span>
+    <p>Elementele semantice au un <strong>nume care descrie rolul</strong> conținutului, nu doar aspectul. Citind tag-ul, atât browserul cât și un om înțeleg ce reprezintă acea zonă.</p>
+    <ul>
+      <li><code class="inl">&lt;header&gt;</code> — antetul paginii sau al unei secțiuni</li>
+      <li><code class="inl">&lt;nav&gt;</code> — meniul de navigare</li>
+      <li><code class="inl">&lt;main&gt;</code> — conținutul principal</li>
+      <li><code class="inl">&lt;article&gt;</code> — un conținut de sine stătător (un articol)</li>
+      <li><code class="inl">&lt;section&gt;</code> — o secțiune tematică</li>
+      <li><code class="inl">&lt;footer&gt;</code> — subsolul paginii</li>
+    </ul>
+    <div class="demo">
+      <span class="demo-label">▾ Pagină semantică randată</span>
+      <div class="browser"><div class="browser-bar"><i></i><i></i><i></i><span class="url">semantic.html</span></div>
+        <iframe class="preview" height="220" title="Exemplu semantic" srcdoc='<body style=&quot;font-family:sans-serif;margin:0&quot;><header style=&quot;background:#4B3DDB;color:#fff;padding:12px 16px&quot;><strong>header</strong> — Site-ul meu</header><nav style=&quot;background:#ECEAFB;padding:8px 16px;font-size:14px&quot;><strong>nav</strong> · Acasă · Despre · Contact</nav><main style=&quot;padding:14px 16px&quot;><strong>main</strong><article style=&quot;border:1px dashed #aaa;padding:10px;margin-top:8px;border-radius:6px&quot;><strong>article</strong> — Un articol de blog cu titlul și textul lui.</article></main><footer style=&quot;background:#191726;color:#ccc;padding:10px 16px;font-size:13px&quot;><strong>footer</strong> — © 2026</footer></body>'></iframe>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ Q7 ============ -->
+<section class="q" id="q7">
+  <div class="wrap">
+    <div class="q-head"><span class="tag-num">&lt;07&gt;</span><h2>Diferența dintre &lt;div&gt; și &lt;section&gt;?</h2></div>
+    <span class="level lvl-int">Intermediar</span>
+    <p>Ambele grupează conținut, dar:</p>
+    <ul>
+      <li><code class="inl">&lt;div&gt;</code> este un container <strong>generic</strong>, fără niciun înțeles. Îl folosești mai ales pentru stilizare și aranjare cu CSS.</li>
+      <li><code class="inl">&lt;section&gt;</code> este <strong>semantic</strong>: marchează o secțiune tematică, de obicei cu un titlu (<code class="inl">&lt;h2&gt;</code>). Spune „aici începe un subiect nou".</li>
+    </ul>
+    <div class="tip"><b>Regula simplă:</b> dacă gruparea are un sens și un titlu, folosește <code class="inl">&lt;section&gt;</code>. Dacă o faci doar ca să poziționezi cu CSS, folosește <code class="inl">&lt;div&gt;</code>.</div>
+  </div>
+</section>
+
+<!-- ============ Q8 ============ -->
+<section class="q" id="q8">
+  <div class="wrap">
+    <div class="q-head"><span class="tag-num">&lt;08&gt;</span><h2>Ce sunt elementele block-level și inline?</h2></div>
+    <span class="level lvl-int">Intermediar</span>
+    <ul>
+      <li><strong>Block-level</strong>: ocupă <strong>toată lățimea</strong> disponibilă și încep pe o linie nouă. Ex: <code class="inl">&lt;div&gt;</code>, <code class="inl">&lt;p&gt;</code>, <code class="inl">&lt;h1&gt;</code>, <code class="inl">&lt;ul&gt;</code>.</li>
+      <li><strong>Inline</strong>: ocupă <strong>doar cât conținutul lor</strong> și stau pe aceeași linie cu textul. Ex: <code class="inl">&lt;span&gt;</code>, <code class="inl">&lt;a&gt;</code>, <code class="inl">&lt;strong&gt;</code>, <code class="inl">&lt;img&gt;</code>.</li>
+    </ul>
+    <div class="demo">
+      <span class="demo-label">▾ Vezi diferența</span>
+      <div class="browser"><div class="browser-bar"><i></i><i></i><i></i><span class="url">block-inline.html</span></div>
+        <iframe class="preview" height="180" title="Block vs inline" srcdoc='<body style=&quot;font-family:sans-serif;margin:14px&quot;><p style=&quot;background:#ECEAFB;padding:6px&quot;>Element BLOCK 1 (paragraf)</p><p style=&quot;background:#E3F2EC;padding:6px&quot;>Element BLOCK 2 — fiecare pe linia lui</p><div style=&quot;margin-top:10px&quot;>Text cu <span style=&quot;background:#FBF0DC;padding:2px 4px&quot;>span inline</span> și <strong style=&quot;background:#FBF0DC;padding:2px 4px&quot;>strong inline</strong> — toate pe aceeași linie.</div></body>'></iframe>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ Q9 ============ -->
+<section class="q" id="q9">
+  <div class="wrap">
+    <div class="q-head"><span class="tag-num">&lt;09&gt;</span><h2>Ce este validarea formularelor în HTML?</h2></div>
+    <span class="level lvl-adv">Avansat</span>
+    <p>HTML poate verifica datele introduse <strong>înainte</strong> de trimiterea formularului, fără JavaScript, folosind atribute speciale:</p>
+    <ul>
+      <li><code class="inl">required</code> — câmpul e obligatoriu</li>
+      <li><code class="inl">type="email"</code> — verifică formatul de email</li>
+      <li><code class="inl">minlength</code> / <code class="inl">maxlength</code> — lungimea textului</li>
+      <li><code class="inl">min</code> / <code class="inl">max</code> — valori numerice</li>
+      <li><code class="inl">pattern</code> — un șablon (expresie regulată)</li>
+    </ul>
+    <div class="code">
+      <div class="code-bar"><i class="dot1"></i><i class="dot2"></i><i class="dot3"></i><span class="fname">formular.html</span></div>
+<pre><code class="block"><span class="t">&lt;form&gt;</span>
+  <span class="t">&lt;input</span> <span class="a">type</span>=<span class="s">"email"</span> <span class="a">placeholder</span>=<span class="s">"email@exemplu.ro"</span> <span class="a">required</span><span class="t">&gt;</span>
+  <span class="t">&lt;input</span> <span class="a">type</span>=<span class="s">"text"</span> <span class="a">minlength</span>=<span class="s">"3"</span> <span class="a">required</span><span class="t">&gt;</span>
+  <span class="t">&lt;button&gt;</span>Trimite<span class="t">&lt;/button&gt;</span>
+<span class="t">&lt;/form&gt;</span></code></pre>
+    </div>
+    <div class="demo">
+      <span class="demo-label">▾ Încearcă: apasă „Trimite" gol</span>
+      <div class="browser"><div class="browser-bar"><i></i><i></i><i></i><span class="url">formular.html</span></div>
+        <iframe class="preview" height="150" title="Validare formular" srcdoc='<body style=&quot;font-family:sans-serif;margin:14px&quot;><form><p><input type=&quot;email&quot; placeholder=&quot;email@exemplu.ro&quot; required style=&quot;padding:8px;width:220px;border:1px solid #bbb;border-radius:6px&quot;></p><p><input type=&quot;text&quot; placeholder=&quot;Nume (min. 3 litere)&quot; minlength=&quot;3&quot; required style=&quot;padding:8px;width:220px;border:1px solid #bbb;border-radius:6px&quot;></p><button style=&quot;padding:8px 16px;background:#4B3DDB;color:#fff;border:0;border-radius:6px;cursor:pointer&quot;>Trimite</button></form></body>'></iframe>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ Q10 ============ -->
+<section class="q" id="q10">
+  <div class="wrap">
+    <div class="q-head"><span class="tag-num">&lt;10&gt;</span><h2>Cum funcționează upload-ul de fișiere în HTML?</h2></div>
+    <span class="level lvl-adv">Avansat</span>
+    <p>Folosim <code class="inl">&lt;input type="file"&gt;</code>, care deschide fereastra de alegere a fișierului. Pentru ca fișierul să fie <strong>trimis</strong> corect către server, formularul are nevoie de două lucruri:</p>
+    <ul>
+      <li><code class="inl">method="post"</code> — datele se trimit prin POST</li>
+      <li><code class="inl">enctype="multipart/form-data"</code> — necesar ca fișierul să fie inclus în cerere</li>
+    </ul>
+    <div class="code">
+      <div class="code-bar"><i class="dot1"></i><i class="dot2"></i><i class="dot3"></i><span class="fname">upload.html</span></div>
+<pre><code class="block"><span class="t">&lt;form</span> <span class="a">method</span>=<span class="s">"post"</span> <span class="a">enctype</span>=<span class="s">"multipart/form-data"</span><span class="t">&gt;</span>
+  <span class="t">&lt;input</span> <span class="a">type</span>=<span class="s">"file"</span> <span class="a">name</span>=<span class="s">"document"</span> <span class="a">accept</span>=<span class="s">".jpg,.png,.pdf"</span><span class="t">&gt;</span>
+  <span class="t">&lt;button&gt;</span>Încarcă<span class="t">&lt;/button&gt;</span>
+<span class="t">&lt;/form&gt;</span></code></pre>
+    </div>
+    <p>Atributul <code class="inl">accept</code> limitează tipurile de fișiere, iar <code class="inl">multiple</code> permite selectarea mai multor fișiere deodată.</p>
+    <div class="demo">
+      <span class="demo-label">▾ Cum arată</span>
+      <div class="browser"><div class="browser-bar"><i></i><i></i><i></i><span class="url">upload.html</span></div>
+        <iframe class="preview" height="100" title="Upload fisier" srcdoc='<body style=&quot;font-family:sans-serif;margin:14px&quot;><input type=&quot;file&quot;> <button style=&quot;padding:7px 14px;background:#4B3DDB;color:#fff;border:0;border-radius:6px&quot;>Încarcă</button></body>'></iframe>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ Q11 ============ -->
+<section class="q" id="q11">
+  <div class="wrap">
+    <div class="q-head"><span class="tag-num">&lt;11&gt;</span><h2>Ce sunt atributele în HTML?</h2></div>
+    <span class="level lvl-inc">Începător</span>
+    <p>Atributele oferă <strong>informații suplimentare</strong> despre un element. Se scriu în tag-ul de deschidere, sub forma <code class="inl">nume="valoare"</code>.</p>
+    <div class="code">
+      <div class="code-bar"><i class="dot1"></i><i class="dot2"></i><i class="dot3"></i><span class="fname">atribute.html</span></div>
+<pre><code class="block"><span class="t">&lt;a</span> <span class="a">href</span>=<span class="s">"https://exemplu.ro"</span><span class="t">&gt;</span>Link<span class="t">&lt;/a&gt;</span>
+<span class="t">&lt;img</span> <span class="a">src</span>=<span class="s">"logo.png"</span> <span class="a">alt</span>=<span class="s">"Logo școală"</span><span class="t">&gt;</span>
+<span class="t">&lt;p</span> <span class="a">id</span>=<span class="s">"intro"</span> <span class="a">class</span>=<span class="s">"text-mare"</span><span class="t">&gt;</span>Salut<span class="t">&lt;/p&gt;</span></code></pre>
+    </div>
+    <ul>
+      <li><code class="inl">href</code> — adresa unui link</li>
+      <li><code class="inl">src</code> — sursa unei imagini</li>
+      <li><code class="inl">alt</code> — text alternativ (accesibilitate)</li>
+      <li><code class="inl">id</code> — identificator unic</li>
+      <li><code class="inl">class</code> — grup pentru stilizare</li>
+    </ul>
+  </div>
+</section>
+
+<!-- ============ Q12 ============ -->
+<section class="q" id="q12">
+  <div class="wrap">
+    <div class="q-head"><span class="tag-num">&lt;12&gt;</span><h2>Diferența dintre localStorage și sessionStorage?</h2></div>
+    <span class="level lvl-adv">Avansat</span>
+    <p>Ambele permit salvarea unor date direct în browser (introduse de HTML5, folosite prin JavaScript). Diferența este <strong>cât timp rezistă</strong> datele:</p>
+    <ul>
+      <li><strong>localStorage</strong> — datele rămân <strong>permanent</strong>, chiar și după ce închizi browserul. Le ștergi manual sau din cod.</li>
+      <li><strong>sessionStorage</strong> — datele există <strong>doar cât e deschis tab-ul</strong>. Când îl închizi, se șterg.</li>
+    </ul>
+    <div class="code">
+      <div class="code-bar"><i class="dot1"></i><i class="dot2"></i><i class="dot3"></i><span class="fname">storage.js</span></div>
+<pre><code class="block"><span class="c">// rămâne și după închiderea browserului</span>
+localStorage.setItem(<span class="s">"nume"</span>, <span class="s">"Ana"</span>);
+
+<span class="c">// dispare la închiderea tab-ului</span>
+sessionStorage.setItem(<span class="s">"cos"</span>, <span class="s">"2 produse"</span>);</code></pre>
+    </div>
+    <div class="tip"><b>Notă:</b> sunt funcții JavaScript, dar fac parte din standardul HTML5 — de aceea apar des la întrebări despre HTML.</div>
+  </div>
+</section>
+
+<!-- ============ Q13 ============ -->
+<section class="q" id="q13">
+  <div class="wrap">
+    <div class="q-head"><span class="tag-num">&lt;13&gt;</span><h2>Ce sunt data attributes (atributele data-*)?</h2></div>
+    <span class="level lvl-adv">Avansat</span>
+    <p>Sunt atribute personalizate care încep cu <code class="inl">data-</code> și îți permit să <strong>atașezi date proprii</strong> unui element, fără a strica HTML-ul. Le citești apoi cu CSS sau JavaScript.</p>
+    <div class="code">
+      <div class="code-bar"><i class="dot1"></i><i class="dot2"></i><i class="dot3"></i><span class="fname">data-attr.html</span></div>
+<pre><code class="block"><span class="t">&lt;li</span> <span class="a">data-id</span>=<span class="s">"42"</span> <span class="a">data-categorie</span>=<span class="s">"carte"</span><span class="t">&gt;</span>
+  Basme românești
+<span class="t">&lt;/li&gt;</span>
+
+<span class="c">// în JavaScript:</span>
+element.dataset.id         <span class="c">// "42"</span>
+element.dataset.categorie  <span class="c">// "carte"</span></code></pre>
+    </div>
+    <p>Sunt foarte utile când vrei să reții o informație despre un element (un ID, o stare) ca să o folosești mai târziu în cod.</p>
+  </div>
+</section>
+
+<!-- ============ Q14 ============ -->
+<section class="q" id="q14">
+  <div class="wrap">
+    <div class="q-head"><span class="tag-num">&lt;14&gt;</span><h2>Care este scopul meta tag-urilor?</h2></div>
+    <span class="level lvl-int">Intermediar</span>
+    <p>Tag-urile <code class="inl">&lt;meta&gt;</code> stau în <code class="inl">&lt;head&gt;</code> și oferă <strong>metadate</strong> — informații despre pagină pe care nu le vede utilizatorul, dar care sunt importante pentru browser și pentru motoarele de căutare.</p>
+    <div class="code">
+      <div class="code-bar"><i class="dot1"></i><i class="dot2"></i><i class="dot3"></i><span class="fname">head.html</span></div>
+<pre><code class="block"><span class="t">&lt;meta</span> <span class="a">charset</span>=<span class="s">"UTF-8"</span><span class="t">&gt;</span>
+<span class="t">&lt;meta</span> <span class="a">name</span>=<span class="s">"viewport"</span> <span class="a">content</span>=<span class="s">"width=device-width, initial-scale=1.0"</span><span class="t">&gt;</span>
+<span class="t">&lt;meta</span> <span class="a">name</span>=<span class="s">"description"</span> <span class="a">content</span>=<span class="s">"Revista școlii noastre"</span><span class="t">&gt;</span></code></pre>
+    </div>
+    <ul>
+      <li><code class="inl">charset</code> — setul de caractere (UTF-8 = suportă ă, î, â, ș, ț)</li>
+      <li><code class="inl">viewport</code> — face pagina responsivă pe telefon</li>
+      <li><code class="inl">description</code> — descrierea care apare în Google</li>
+    </ul>
+  </div>
+</section>
+
+<!-- ============ Q15 ============ -->
+<section class="q" id="q15">
+  <div class="wrap">
+    <div class="q-head"><span class="tag-num">&lt;15&gt;</span><h2>Care sunt beneficiile SEO ale HTML-ului semantic?</h2></div>
+    <span class="level lvl-int">Intermediar</span>
+    <p><strong>SEO</strong> (Search Engine Optimization) înseamnă cât de bine găsesc motoarele de căutare pagina ta. HTML-ul semantic ajută mult:</p>
+    <ul>
+      <li>Google <strong>înțelege mai bine structura</strong> paginii (ce e titlu, ce e meniu, ce e articol).</li>
+      <li>Folosirea corectă a <code class="inl">&lt;h1&gt;</code>–<code class="inl">&lt;h6&gt;</code> arată ierarhia subiectelor.</li>
+      <li>Îmbunătățește <strong>accesibilitatea</strong> — cititoarele de ecran pentru persoane nevăzătoare navighează mai ușor.</li>
+      <li>Poate duce la o <strong>poziționare mai bună</strong> în rezultatele căutării.</li>
+    </ul>
+    <div class="tip"><b>Idee-cheie:</b> un cod care „are sens" pentru un om are sens și pentru Google.</div>
+  </div>
+</section>
+
+<!-- ============ Q16 ============ -->
+<section class="q" id="q16">
+  <div class="wrap">
+    <div class="q-head"><span class="tag-num">&lt;16&gt;</span><h2>Cum creezi un favicon în HTML?</h2></div>
+    <span class="level lvl-int">Intermediar</span>
+    <p>Favicon-ul este iconița mică ce apare în tab-ul browserului, lângă titlul paginii. Îl adaugi cu un tag <code class="inl">&lt;link&gt;</code> în <code class="inl">&lt;head&gt;</code>:</p>
+    <div class="code">
+      <div class="code-bar"><i class="dot1"></i><i class="dot2"></i><i class="dot3"></i><span class="fname">head.html</span></div>
+<pre><code class="block"><span class="t">&lt;head&gt;</span>
+  <span class="t">&lt;link</span> <span class="a">rel</span>=<span class="s">"icon"</span> <span class="a">href</span>=<span class="s">"favicon.ico"</span><span class="t">&gt;</span>
+  <span class="c">&lt;!-- sau o imagine PNG --&gt;</span>
+  <span class="t">&lt;link</span> <span class="a">rel</span>=<span class="s">"icon"</span> <span class="a">type</span>=<span class="s">"image/png"</span> <span class="a">href</span>=<span class="s">"logo.png"</span><span class="t">&gt;</span>
+<span class="t">&lt;/head&gt;</span></code></pre>
+    </div>
+    <p>Fișierul iconiței trebuie să fie în același folder cu pagina (sau pe calea indicată în <code class="inl">href</code>).</p>
+  </div>
+</section>
+
+<!-- ============ Q17 ============ -->
+<section class="q" id="q17">
+  <div class="wrap">
+    <div class="q-head"><span class="tag-num">&lt;17&gt;</span><h2>Care este utilizarea tag-ului anchor &lt;a&gt;?</h2></div>
+    <span class="level lvl-inc">Începător</span>
+    <p>Tag-ul <code class="inl">&lt;a&gt;</code> (anchor / ancoră) creează <strong>linkuri</strong>. Atributul <code class="inl">href</code> spune unde duce link-ul.</p>
+    <div class="code">
+      <div class="code-bar"><i class="dot1"></i><i class="dot2"></i><i class="dot3"></i><span class="fname">linkuri.html</span></div>
+<pre><code class="block"><span class="c">&lt;!-- spre alt site --&gt;</span>
+<span class="t">&lt;a</span> <span class="a">href</span>=<span class="s">"https://exemplu.ro"</span><span class="t">&gt;</span>Vizitează site-ul<span class="t">&lt;/a&gt;</span>
+
+<span class="c">&lt;!-- se deschide în tab nou --&gt;</span>
+<span class="t">&lt;a</span> <span class="a">href</span>=<span class="s">"despre.html"</span> <span class="a">target</span>=<span class="s">"_blank"</span><span class="t">&gt;</span>Despre<span class="t">&lt;/a&gt;</span>
+
+<span class="c">&lt;!-- spre o secțiune din aceeași pagină --&gt;</span>
+<span class="t">&lt;a</span> <span class="a">href</span>=<span class="s">"#contact"</span><span class="t">&gt;</span>Mergi la contact<span class="t">&lt;/a&gt;</span></code></pre>
+    </div>
+    <div class="demo">
+      <span class="demo-label">▾ Cum arată</span>
+      <div class="browser"><div class="browser-bar"><i></i><i></i><i></i><span class="url">linkuri.html</span></div>
+        <iframe class="preview" height="90" title="Linkuri" srcdoc='<body style=&quot;font-family:sans-serif;margin:14px&quot;><a href=&quot;#&quot; style=&quot;color:#4B3DDB&quot;>Vizitează site-ul</a> &nbsp;|&nbsp; <a href=&quot;#&quot; style=&quot;color:#4B3DDB&quot;>Despre (tab nou)</a></body>'></iframe>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ Q18 ============ -->
+<section class="q" id="q18">
+  <div class="wrap">
+    <div class="q-head"><span class="tag-num">&lt;18&gt;</span><h2>Diferența dintre liste ordonate și neordonate?</h2></div>
+    <span class="level lvl-inc">Începător</span>
+    <ul>
+      <li><code class="inl">&lt;ol&gt;</code> — listă <strong>ordonată</strong>: elementele sunt numerotate (1, 2, 3…). O folosești când ordinea contează (pași, clasament).</li>
+      <li><code class="inl">&lt;ul&gt;</code> — listă <strong>neordonată</strong>: elementele au buline. O folosești când ordinea nu contează.</li>
+    </ul>
+    <p>În ambele cazuri, fiecare element este un <code class="inl">&lt;li&gt;</code> (list item).</p>
+    <div class="demo">
+      <span class="demo-label">▾ Cele două liste, una lângă alta</span>
+      <div class="browser"><div class="browser-bar"><i></i><i></i><i></i><span class="url">liste.html</span></div>
+        <iframe class="preview" height="160" title="Liste" srcdoc='<body style=&quot;font-family:sans-serif;margin:14px;display:flex;gap:40px&quot;><div><strong>&lt;ol&gt; ordonată</strong><ol><li>Locul I</li><li>Locul II</li><li>Locul III</li></ol></div><div><strong>&lt;ul&gt; neordonată</strong><ul><li>Mere</li><li>Pere</li><li>Prune</li></ul></div></body>'></iframe>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ Q19 ============ -->
+<section class="q" id="q19">
+  <div class="wrap">
+    <div class="q-head"><span class="tag-num">&lt;19&gt;</span><h2>Ce este elementul canvas în HTML5?</h2></div>
+    <span class="level lvl-adv">Avansat</span>
+    <p><code class="inl">&lt;canvas&gt;</code> este o <strong>zonă de desen</strong> introdusă în HTML5. Pe ea poți desena forme, linii, text, imagini și chiar grafică animată — totul controlat cu <strong>JavaScript</strong>.</p>
+    <p>Tag-ul în sine creează doar o suprafață goală; tot ce apare pe ea îl desenezi din cod.</p>
+    <div class="code">
+      <div class="code-bar"><i class="dot1"></i><i class="dot2"></i><i class="dot3"></i><span class="fname">canvas.html</span></div>
+<pre><code class="block"><span class="t">&lt;canvas</span> <span class="a">id</span>=<span class="s">"desen"</span> <span class="a">width</span>=<span class="s">"200"</span> <span class="a">height</span>=<span class="s">"100"</span><span class="t">&gt;&lt;/canvas&gt;</span>
+
+<span class="t">&lt;script&gt;</span>
+  <span class="kw">const</span> ctx = document.getElementById(<span class="s">"desen"</span>).getContext(<span class="s">"2d"</span>);
+  ctx.fillStyle = <span class="s">"#4B3DDB"</span>;
+  ctx.fillRect(20, 20, 120, 60);  <span class="c">// desenează un dreptunghi</span>
+<span class="t">&lt;/script&gt;</span></code></pre>
+    </div>
+    <div class="demo">
+      <span class="demo-label">▾ Desen real pe canvas</span>
+      <div class="browser"><div class="browser-bar"><i></i><i></i><i></i><span class="url">canvas.html</span></div>
+        <iframe class="preview" height="130" title="Canvas" srcdoc='<body style=&quot;font-family:sans-serif;margin:14px&quot;><canvas id=&quot;d&quot; width=&quot;260&quot; height=&quot;90&quot;></canvas><script>var c=document.getElementById(&quot;d&quot;).getContext(&quot;2d&quot;);c.fillStyle=&quot;#4B3DDB&quot;;c.fillRect(10,15,90,60);c.fillStyle=&quot;#0E8C7C&quot;;c.beginPath();c.arc(170,45,35,0,7);c.fill();c.fillStyle=&quot;#D98324&quot;;c.font=&quot;14px sans-serif&quot;;c.fillText(&quot;canvas!&quot;,120,80);<\/script></body>'></iframe>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ Q20 ============ -->
+<section class="q" id="q20">
+  <div class="wrap">
+    <div class="q-head"><span class="tag-num">&lt;20&gt;</span><h2>Ce sunt entitățile HTML?</h2></div>
+    <span class="level lvl-inc">Începător</span>
+    <p>Entitățile sunt <strong>coduri speciale</strong> pentru a afișa caractere care altfel ar avea un înțeles aparte în HTML (precum <code class="inl">&lt;</code> și <code class="inl">&gt;</code>) sau care nu se găsesc ușor pe tastatură.</p>
+    <p>Încep cu <code class="inl">&amp;</code> și se termină cu <code class="inl">;</code>:</p>
+    <div class="code">
+      <div class="code-bar"><i class="dot1"></i><i class="dot2"></i><i class="dot3"></i><span class="fname">entitati.html</span></div>
+<pre><code class="block"><span class="a">&amp;lt;</span>   <span class="c">// afișează semnul &lt;</span>
+<span class="a">&amp;gt;</span>   <span class="c">// afișează semnul &gt;</span>
+<span class="a">&amp;amp;</span>  <span class="c">// afișează &amp;</span>
+<span class="a">&amp;nbsp;</span> <span class="c">// spațiu care nu se rupe</span>
+<span class="a">&amp;copy;</span> <span class="c">// simbolul ©</span></code></pre>
+    </div>
+    <div class="demo">
+      <span class="demo-label">▾ Cum sunt afișate de browser</span>
+      <div class="browser"><div class="browser-bar"><i></i><i></i><i></i><span class="url">entitati.html</span></div>
+        <iframe class="preview" height="120" title="Entitati" srcdoc='<body style=&quot;font-family:sans-serif;margin:14px&quot;><p>1 &amp;lt; 2 &amp;amp; 3 &amp;gt; 0</p><p>&amp;copy; 2026 Școala Mea</p></body>'></iframe>
+      </div>
+    </div>
+    <div class="tip"><b>De ce contează:</b> dacă scrii direct <code class="inl">&lt;</code> în text, browserul crede că începe un tag. Entitatea îi spune „afișează doar caracterul".</div>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="big">Acum experimentează singur!</div>
+    <p>Copiază orice exemplu într-un fișier <strong>.html</strong>, deschide-l în browser și modifică-l.<br>Cel mai bine înveți HTML scriind HTML.</p>
+  </div>
+</footer>
+
+</body>
+</html>
